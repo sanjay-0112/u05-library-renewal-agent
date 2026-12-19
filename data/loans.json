@@ -1,0 +1,9 @@
+[
+  { "loan_id": "L101", "borrower_id": "B001", "book_id": "BK01", "title": "Introduction to Algorithms", "due_date": "2026-12-20", "renewals_used": 0, "is_course_reserve": false, "is_recalled": false },
+  { "loan_id": "L102", "borrower_id": "B001", "book_id": "BK02", "title": "Operating System Concepts", "due_date": "2026-12-10", "renewals_used": 0, "is_course_reserve": false, "is_recalled": false },
+  { "loan_id": "L103", "borrower_id": "B001", "book_id": "BK03", "title": "Artificial Intelligence: A Modern Approach", "due_date": "2026-12-15", "renewals_used": 0, "is_course_reserve": false, "is_recalled": false },
+  { "loan_id": "L104", "borrower_id": "B002", "book_id": "BK04", "title": "Deep Learning", "due_date": "2026-12-22", "renewals_used": 1, "is_course_reserve": false, "is_recalled": false },
+  { "loan_id": "L105", "borrower_id": "B001", "book_id": "BK05", "title": "Database System Concepts", "due_date": "2026-12-25", "renewals_used": 1, "is_course_reserve": false, "is_recalled": false },
+  { "loan_id": "L106", "borrower_id": "B003", "book_id": "BK06", "title": "Pattern Recognition", "due_date": "2026-12-25", "renewals_used": 0, "is_course_reserve": true, "is_recalled": false },
+  { "loan_id": "L107", "borrower_id": "B002", "book_id": "BK07", "title": "Computer Networks", "due_date": "2026-12-28", "renewals_used": 0, "is_course_reserve": false, "is_recalled": true }
+]

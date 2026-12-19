@@ -1,0 +1,6 @@
+[
+  { "borrower_id": "B001", "name": "Aarav Rao", "category": "Undergraduate", "role": "patron" },
+  { "borrower_id": "B002", "name": "Meera Nair", "category": "Postgraduate", "role": "patron" },
+  { "borrower_id": "B003", "name": "Dr. Vikram Sen", "category": "Faculty", "role": "patron" },
+  { "borrower_id": "STAFF01", "name": "Librarian Desk", "category": "Faculty", "role": "librarian" }
+]

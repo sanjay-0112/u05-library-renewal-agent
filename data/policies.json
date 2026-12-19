@@ -1,0 +1,42 @@
+[
+  {
+    "policy_version": "POL-v1",
+    "effective_from": "2025-01-01",
+    "effective_to": "2026-06-30",
+    "categories": {
+      "Undergraduate": { "max_renewals": 2, "grace_days": 3, "allow_course_reserve_renewal": false },
+      "Postgraduate": { "max_renewals": 3, "grace_days": 5, "allow_course_reserve_renewal": false },
+      "Faculty": { "max_renewals": 5, "grace_days": 7, "allow_course_reserve_renewal": true }
+    },
+    "rules": {
+      "AUTH": "POL-v1-AUTH-01",
+      "CLARIFY": "POL-v1-CLAR-01",
+      "RESERVE": "POL-v1-RES-01",
+      "RECALL": "POL-v1-REC-01",
+      "HOLD": "POL-v1-HLD-01",
+      "OVERDUE": "POL-v1-OVD-01",
+      "LIMIT": "POL-v1-LIM-01",
+      "ELIGIBLE": "POL-v1-ELG-01"
+    }
+  },
+  {
+    "policy_version": "POL-v2",
+    "effective_from": "2026-07-01",
+    "effective_to": null,
+    "categories": {
+      "Undergraduate": { "max_renewals": 1, "grace_days": 2, "allow_course_reserve_renewal": false },
+      "Postgraduate": { "max_renewals": 2, "grace_days": 3, "allow_course_reserve_renewal": false },
+      "Faculty": { "max_renewals": 4, "grace_days": 5, "allow_course_reserve_renewal": false }
+    },
+    "rules": {
+      "AUTH": "POL-v2-AUTH-01",
+      "CLARIFY": "POL-v2-CLAR-01",
+      "RESERVE": "POL-v2-RES-01",
+      "RECALL": "POL-v2-REC-01",
+      "HOLD": "POL-v2-HLD-01",
+      "OVERDUE": "POL-v2-OVD-01",
+      "LIMIT": "POL-v2-LIM-01",
+      "ELIGIBLE": "POL-v2-ELG-01"
+    }
+  }
+]
