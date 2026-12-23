@@ -1,6 +1,6 @@
 {
-  "passed": 11,
-  "total": 11,
+  "passed": 21,
+  "total": 21,
   "results": [
     {
       "test_id": "TC01_ELIGIBLE_STANDARD",
@@ -197,6 +197,186 @@
         "policy_version": "POL-v2",
         "rule_id": "POL-v2-CLAR-01",
         "reason": "Missing requester_id, borrower_id, or loan_id. Please provide all required identifiers."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC12_POLICY_TRANSITION_JUNE_30",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L105",
+        "as_of_str": "2026-06-30"
+      },
+      "expected_outcome": "eligible",
+      "expected_rule": "POL-v1-ELG-01",
+      "observed": {
+        "outcome": "eligible",
+        "policy_version": "POL-v1",
+        "rule_id": "POL-v1-ELG-01",
+        "reason": "Loan is eligible for renewal (1/2 used; days overdue: 0, grace period: 3 day(s))."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC13_POLICY_TRANSITION_JULY_01",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L105",
+        "as_of_str": "2026-07-01"
+      },
+      "expected_outcome": "ineligible",
+      "expected_rule": "POL-v2-LIM-01",
+      "observed": {
+        "outcome": "ineligible",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-LIM-01",
+        "reason": "Borrower has used 1 of 1 allowed renewals for Undergraduate under POL-v2."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC14_GRACE_PERIOD_ONE_DAY_ABOVE",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L103",
+        "as_of_str": "2026-12-18"
+      },
+      "expected_outcome": "ineligible",
+      "expected_rule": "POL-v2-OVD-01",
+      "observed": {
+        "outcome": "ineligible",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-OVD-01",
+        "reason": "Loan is 3 day(s) overdue, exceeding the 2-day grace period under POL-v2."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC15_LIBRARIAN_ACCESS_ALLOWED",
+      "input": {
+        "requester_id": "STAFF01",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "2026-12-17"
+      },
+      "expected_outcome": "eligible",
+      "expected_rule": "POL-v2-ELG-01",
+      "observed": {
+        "outcome": "eligible",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-ELG-01",
+        "reason": "Loan is eligible for renewal (0/1 used; days overdue: 0, grace period: 2 day(s))."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC16_UNKNOWN_CALLER",
+      "input": {
+        "requester_id": "UNKNOWN99",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "2026-12-17"
+      },
+      "expected_outcome": "clarification_required",
+      "expected_rule": "POL-v2-CLAR-01",
+      "observed": {
+        "outcome": "clarification_required",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-CLAR-01",
+        "reason": "Unresolved requester_id 'UNKNOWN99'. Please verify your identifier."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC17_MISMATCHED_BORROWER_AND_LOAN",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L104",
+        "as_of_str": "2026-12-17"
+      },
+      "expected_outcome": "clarification_required",
+      "expected_rule": "POL-v2-CLAR-01",
+      "observed": {
+        "outcome": "clarification_required",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-CLAR-01",
+        "reason": "Could not uniquely match the specified borrower_id and loan_id."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC18_INVALID_DATE_FORMAT",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "17-12-2026"
+      },
+      "expected_outcome": "clarification_required",
+      "expected_rule": "INVALID-DATE",
+      "observed": {
+        "outcome": "clarification_required",
+        "policy_version": null,
+        "rule_id": "INVALID-DATE",
+        "reason": "Invalid ISO date '17-12-2026'. Expected YYYY-MM-DD."
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC19_DATE_OUTSIDE_POLICY_INTERVAL",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "2024-12-31"
+      },
+      "expected_outcome": "clarification_required",
+      "expected_rule": "POLICY-INTERVAL-ERROR",
+      "observed": {
+        "outcome": "clarification_required",
+        "policy_version": null,
+        "rule_id": "POLICY-INTERVAL-ERROR",
+        "reason": "NO_POLICY: No policy effective on 2024-12-31"
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC20_OVERLAPPING_POLICY_INTERVAL",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "2026-06-15"
+      },
+      "expected_outcome": "clarification_required",
+      "expected_rule": "POLICY-INTERVAL-ERROR",
+      "observed": {
+        "outcome": "clarification_required",
+        "policy_version": null,
+        "rule_id": "POLICY-INTERVAL-ERROR",
+        "reason": "OVERLAPPING_POLICY: Multiple policies (POL-v1, POL-v2) effective on 2026-06-15"
+      },
+      "pass": true
+    },
+    {
+      "test_id": "TC21_MULTI_RESTRICTION_PRECEDENCE",
+      "input": {
+        "requester_id": "B001",
+        "target_borrower_id": "B001",
+        "loan_id": "L101",
+        "as_of_str": "2026-12-30"
+      },
+      "expected_outcome": "ineligible",
+      "expected_rule": "POL-v2-RES-01",
+      "observed": {
+        "outcome": "ineligible",
+        "policy_version": "POL-v2",
+        "rule_id": "POL-v2-RES-01",
+        "reason": "Course-reserve items cannot be renewed by Undergraduate under POL-v2."
       },
       "pass": true
     }

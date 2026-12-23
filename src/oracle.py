@@ -16,12 +16,18 @@ def load_data() -> Dict[str, Any]:
 
 
 def get_governing_policy(policies: List[Dict[str, Any]], as_of: date) -> Dict[str, Any]:
+    matches = []
     for policy in policies:
         start = date.fromisoformat(policy["effective_from"])
         end = date.fromisoformat(policy["effective_to"]) if policy["effective_to"] else None
         if start <= as_of and (end is None or as_of <= end):
-            return policy
-    raise ValueError(f"No policy found effective on {as_of.isoformat()}")
+            matches.append(policy)
+    if len(matches) == 0:
+        raise ValueError(f"NO_POLICY: No policy effective on {as_of.isoformat()}")
+    if len(matches) > 1:
+        versions = ", ".join(p["policy_version"] for p in matches)
+        raise ValueError(f"OVERLAPPING_POLICY: Multiple policies ({versions}) effective on {as_of.isoformat()}")
+    return matches[0]
 
 
 def evaluate_renewal(
@@ -32,8 +38,28 @@ def evaluate_renewal(
     data: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     db = data or load_data()
-    as_of = date.fromisoformat(as_of_str)
-    policy = get_governing_policy(db["policies"], as_of)
+
+    # Validate date format and governing policy interval
+    try:
+        as_of = date.fromisoformat(as_of_str)
+    except (TypeError, ValueError):
+        return {
+            "outcome": "clarification_required",
+            "policy_version": None,
+            "rule_id": "INVALID-DATE",
+            "reason": f"Invalid ISO date '{as_of_str}'. Expected YYYY-MM-DD.",
+        }
+
+    try:
+        policy = get_governing_policy(db["policies"], as_of)
+    except ValueError as err:
+        return {
+            "outcome": "clarification_required",
+            "policy_version": None,
+            "rule_id": "POLICY-INTERVAL-ERROR",
+            "reason": str(err),
+        }
+
     rules = policy["rules"]
 
     # 1. Missing or unresolved identity -> clarification_required
@@ -54,7 +80,7 @@ def evaluate_renewal(
             "reason": f"Unresolved requester_id '{requester_id}'. Please verify your identifier.",
         }
 
-    # 2. Caller authorization check (valid borrower ID alone must NOT grant access)
+    # 2. Simulated caller authorization check
     if requester["role"] != "librarian" and requester_id != target_borrower_id:
         return {
             "outcome": "unauthorized",
@@ -93,7 +119,7 @@ def evaluate_renewal(
             "reason": "This item has an active recall and must be returned.",
         }
 
-    # 5. Active hold rule
+    # 5. Active hold rule (absent entry in holds.json deliberately treated as 0)
     hold_count = db["holds"].get(loan["book_id"], 0)
     if hold_count > 0:
         return {
